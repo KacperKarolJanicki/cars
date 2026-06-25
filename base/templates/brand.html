@@ -1,0 +1,33 @@
+{% extends "dealer/base.html" %}
+
+{% block title %}{{ brand.name }} — AutoHub{% endblock %}
+
+{% block content %}
+<section class="brand-hero" style="--accent: {{ brand.accent }}">
+    <div class="container">
+        <h1>{{ brand.name }}</h1>
+        <p>{{ brand.tagline }}</p>
+    </div>
+</section>
+
+<section class="models">
+    <div class="container">
+        <h2 class="section-title">Available {{ brand.name }} Models</h2>
+        <div class="model-grid">
+            {% for car in brand.models %}
+            <article class="model-card">
+                <div class="model-image" style="background: linear-gradient(135deg, {{ brand.accent }}, #1a1a1a);">
+                    <span>{{ car.name|slice:":1" }}</span>
+                </div>
+                <div class="model-body">
+                    <h3>{{ car.name }}</h3>
+                    <p class="muted">{{ car.type }} · {{ car.year }}</p>
+                    <p class="price">{{ car.price }}</p>
+                    <button class="btn btn-outline">Request a Quote</button>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

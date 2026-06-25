@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutoHub — Premium Car Dealer{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="{% url 'home' %}" class="logo">Auto<span>Hub</span></a>
+            <nav>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'toyota' %}">Toyota</a>
+                <a href="{% url 'honda' %}">Honda</a>
+                <a href="{% url 'renault' %}">Renault</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>{% block content %}{% endblock %}</main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; {% now "Y" %} AutoHub Dealership. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
